@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>小學生寫字練習產生器</title>
+    <meta name="description" content="產生中文字練習表，支援注音、筆順和描寫功能" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="header">
+        <h1>小學生寫字練習產生器</h1>
+        <p class="subtitle">輸入中文字，自動產生包含注音、筆順和描寫功能的A4列印練習表</p>
+      </header>
+
+      <main class="main">
+        <!-- 輸入設定區域 -->
+        <section class="input-section">
+          <div class="input-group">
+            <label for="text-input">輸入要練習的中文字</label>
+            <textarea
+              id="text-input"
+              placeholder="例如：我愛台灣、春天來了..."
+              maxlength="100"
+            ></textarea>
+          </div>
+
+          <div class="settings-row">
+            <div class="setting-group">
+              <label for="practice-title">標題 (列印用)</label>
+              <input type="text" id="practice-title" value="中文寫字練習" />
+            </div>
+          </div>
+
+          <div class="settings-row" id="print-only-settings">
+            <div class="setting-group">
+              <label for="grid-count">練習格數 (列印用)</label>
+              <input type="number" id="grid-count" value="12" min="4" max="24" />
+            </div>
+            <div class="setting-group">
+              <label for="trace-mode">描寫模式 (列印用)</label>
+              <select id="trace-mode">
+                <option value="blank">空白</option>
+                <option value="semi" selected>半描寫</option>
+                <option value="full">全描寫</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button id="generate-btn" class="generate-btn">🎨 產生練習</button>
+            <button id="print-btn" class="print-btn hidden">🖨️ 列印練習表</button>
+          </div>
+        </section>
+
+        <!-- 練習表顯示區域 -->
+        <section id="practice-sheet" class="practice-sheet hidden">
+          <!-- 動態生成的練習表內容 -->
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

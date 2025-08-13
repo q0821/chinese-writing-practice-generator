@@ -1,0 +1,408 @@
+/**
+ * 練習格系統樣式
+ */
+
+// 主容器
+.practice-grid-container {
+  max-width: 210mm; // A4 寬度
+  margin: 0 auto;
+  padding: 10mm;
+  background-color: white;
+  min-height: 297mm; // A4 高度
+  box-sizing: border-box;
+}
+
+// 字符網格容器
+.character-grid-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// 單個字符區域
+.character-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  page-break-inside: avoid;
+  margin-bottom: 15px;
+
+  // 每4個字符換行
+  &:nth-child(4n + 1) {
+    clear: left;
+  }
+}
+
+// 字符標題
+.character-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 8px;
+  text-align: center;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// 注音容器
+.pinyin-container {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 6px;
+  text-align: center;
+  min-height: 18px;
+
+  &.hidden {
+    display: none;
+  }
+}
+
+// 筆順容器
+.stroke-order-container {
+  width: 180px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background-color: #fafafa;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  &.hidden {
+    display: none;
+  }
+
+  // 筆順控制按鈕 - 放在頂部
+  .stroke-controls {
+    display: flex;
+    gap: 3px;
+    padding: 5px;
+    background-color: #f8f8f8;
+    border-bottom: 1px solid #eee;
+    border-radius: 4px 4px 0 0;
+    justify-content: center;
+
+    button {
+      padding: 3px 8px;
+      font-size: 11px;
+      border: 1px solid #ccc;
+      background: white;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+
+      &:hover {
+        background-color: #e6f3ff;
+        border-color: #007acc;
+        color: #007acc;
+      }
+
+      &:active {
+        background-color: #cce7ff;
+      }
+    }
+  }
+
+  // HanziWriter 畫布區域
+  .hanzi-writer-canvas {
+    width: 180px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  // 無筆順資料提示
+  .no-stroke-data {
+    font-size: 14px;
+    color: #666;
+    text-align: center;
+    padding: 20px;
+    line-height: 1.4;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+// 格子容器
+.grids-container {
+  display: grid;
+  grid-template-columns: repeat(4, 60px);
+  gap: 8px;
+  justify-content: center;
+  margin-top: 8px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(3, 50px);
+    gap: 6px;
+
+    .practice-grid {
+      width: 50px !important;
+      height: 50px !important;
+    }
+  }
+}
+
+// 單個練習格
+.practice-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  width: 60px;
+  height: 60px;
+  border: 2px solid #000;
+  background-color: white;
+  box-sizing: border-box;
+
+  // 範例格樣式
+  &.example-grid {
+    background-color: #f0f8ff;
+    border-color: #4a90e2;
+
+    .grid-character {
+      font-weight: 500 !important;
+      color: #000 !important;
+    }
+  }
+}
+
+// 格子內的九宮格細格
+.grid-cell {
+  border: 0;
+  box-sizing: border-box;
+
+  &:not(:nth-child(3n)) {
+    border-right: 1px solid #ccc;
+  }
+
+  &:not(:nth-child(n + 7)) {
+    border-bottom: 1px solid #ccc;
+  }
+}
+
+// 格子中的字符
+.grid-character {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 36px;
+  font-weight: 400;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+
+  &.example-char {
+    color: #000;
+    font-weight: 500;
+  }
+
+  &.trace-char {
+    color: #999;
+    opacity: 0.3;
+  }
+}
+
+// 頁面布局（A4格式）
+.page-container {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: white;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  position: relative;
+
+  .page-header {
+    padding: 15mm 10mm 5mm 10mm;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+
+    h1 {
+      font-size: 24px;
+      margin: 0 0 10px 0;
+      color: #333;
+    }
+  }
+
+  .page-content {
+    padding: 5mm 10mm 10mm 10mm;
+  }
+}
+
+// 每頁最多12個字符的佈局
+.character-row {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 25px;
+
+  .character-section {
+    flex: 0 0 auto;
+    margin: 0 5px;
+  }
+}
+
+// 響應式設計
+@media (max-width: 768px) {
+  .practice-grid-container {
+    padding: 5mm;
+    max-width: 100%;
+  }
+
+  .character-title {
+    font-size: 20px;
+  }
+
+  .grids-container {
+    grid-template-columns: repeat(3, 50px);
+    gap: 5px;
+  }
+
+  .practice-grid {
+    width: 50px !important;
+    height: 50px !important;
+
+    .grid-character {
+      font-size: 28px !important;
+    }
+  }
+
+  .stroke-order-container {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+// 列印樣式
+@media print {
+  .practice-grid-container {
+    box-shadow: none;
+    margin: 0;
+    padding: 8mm;
+  }
+
+  .character-section {
+    page-break-inside: avoid;
+  }
+
+  // 每頁12個字符的分頁
+  .character-section:nth-child(12n + 1) {
+    page-break-before: always;
+  }
+
+  // 隱藏不需要的元素
+  .stroke-controls {
+    display: none !important;
+  }
+
+  // 確保格子邊框清晰
+  .practice-grid {
+    border: 2px solid #000 !important;
+
+    .grid-cell {
+      border-color: #666 !important;
+    }
+  }
+
+  // 範例格在列印時更明顯
+  .example-grid {
+    background-color: #f5f5f5 !important;
+  }
+}
+
+// 色彩主題變數
+:root {
+  --grid-border-color: #000000;
+  --grid-line-color: #cccccc;
+  --example-bg-color: #f0f8ff;
+  --character-color: #333333;
+  --trace-color: #999999;
+}
+
+// 單字練習模式樣式
+.single-char-practice-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  gap: 15px;
+}
+
+.practice-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-height: 60px; // 避免切換時跳動
+  
+  h2 {
+    margin: 0;
+    font-size: 2em;
+    color: #333;
+  }
+
+  span {
+    font-size: 1em;
+    color: #666;
+  }
+}
+
+.practice-target {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  // 讓 hanzi-writer 畫布響應式
+  canvas {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+.practice-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+
+  button {
+    font-size: 1.5em;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background-color: #f5f5f5;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+
+    &:hover {
+      background-color: #e0e0e0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background-color: #fafafa;
+      box-shadow: none;
+    }
+  }
+
+  .quiz-nav-controls,
+  .animation-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .animation-controls button {
+    font-size: 0.9em;
+    padding: 6px 12px;
+    font-weight: normal;
+  }
+}

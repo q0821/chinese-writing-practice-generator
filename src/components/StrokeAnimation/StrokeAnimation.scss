@@ -1,0 +1,70 @@
+/**
+ * 筆順動畫樣式
+ */
+
+// 筆順說明元素
+.stroke-info {
+  margin-top: 10px;
+  padding: 8px;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.stroke-legend {
+  h4 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    color: #333;
+  }
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 3px;
+
+  .color-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 6px;
+    border: 1px solid #ddd;
+  }
+
+  .stroke-color {
+    background-color: #333333;
+  }
+
+  .radical-color {
+    background-color: #2196f3;
+  }
+}
+
+// 筆順控制按鈕增強
+.stroke-controls {
+  .info-button {
+    background-color: #e3f2fd;
+    color: #1976d2;
+    border-color: #bbdefb;
+
+    &:hover {
+      background-color: #bbdefb;
+      border-color: #1976d2;
+    }
+  }
+}
+
+// 響應式調整
+@media (max-width: 768px) {
+  .stroke-info {
+    font-size: 11px;
+  }
+
+  .legend-item {
+    .color-dot {
+      width: 10px;
+      height: 10px;
+    }
+  }
+}

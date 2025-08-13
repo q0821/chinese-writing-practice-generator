@@ -1,0 +1,212 @@
+/**
+ * 注音編輯器樣式
+ */
+.pinyin-editor {
+  display: inline-block;
+  padding: 2px 4px;
+  margin: 1px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #666;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+
+  &:hover {
+    background-color: #f0f0f0;
+    border-color: #ddd;
+  }
+
+  &:focus {
+    outline: 2px solid #007acc;
+    outline-offset: 1px;
+  }
+
+  // 自訂注音樣式
+  &.custom {
+    color: #007acc;
+    font-weight: 500;
+    background-color: #e6f3ff;
+    border-color: #b3d9ff;
+
+    &:hover {
+      background-color: #cce7ff;
+      border-color: #80bfff;
+    }
+  }
+
+  // 破音字樣式
+  &.polyphone {
+    position: relative;
+
+    &::after {
+      content: '*';
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      font-size: 8px;
+      color: #ff6b6b;
+    }
+  }
+
+  // 編輯狀態
+  &.editing {
+    background-color: #fff3cd;
+    border-color: #ffc107;
+    animation: pulse 1.5s infinite;
+  }
+
+  // 錯誤狀態
+  &.error {
+    color: #dc3545;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+  }
+}
+
+// 脈衝動畫
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(255, 193, 7, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0);
+  }
+}
+
+// 注音容器
+.pinyin-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: 4px;
+  justify-content: center;
+  align-items: center;
+  min-height: 20px;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #f0f0f0;
+  }
+
+  &.no-pinyin {
+    color: #999;
+    font-size: 12px;
+    font-style: italic;
+
+    &:hover {
+      background-color: #e6f3ff;
+      color: #007acc;
+    }
+  }
+
+  &.hidden {
+    display: none;
+  }
+}
+
+// 注音工具列
+.pinyin-toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  margin-bottom: 12px;
+
+  .toolbar-label {
+    font-size: 13px;
+    color: #495057;
+    font-weight: 500;
+  }
+
+  .toolbar-button {
+    padding: 4px 8px;
+    font-size: 12px;
+    border: 1px solid #dee2e6;
+    background-color: #fff;
+    color: #495057;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: #e9ecef;
+      border-color: #adb5bd;
+    }
+
+    &:active {
+      background-color: #dee2e6;
+    }
+
+    &.active {
+      background-color: #007acc;
+      color: white;
+      border-color: #0066a3;
+    }
+  }
+}
+
+// 破音字提示
+.polyphone-indicator {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background-color: #ff6b6b;
+  color: white;
+  border-radius: 50%;
+  font-size: 8px;
+  line-height: 12px;
+  text-align: center;
+  margin-left: 2px;
+  vertical-align: top;
+}
+
+// 響應式設計
+@media (max-width: 768px) {
+  .pinyin-editor {
+    font-size: 11px;
+    padding: 3px 5px;
+  }
+
+  .pinyin-toolbar {
+    flex-direction: column;
+    gap: 6px;
+
+    .toolbar-button {
+      font-size: 11px;
+      padding: 6px 10px;
+    }
+  }
+}
+
+// 列印時隱藏編輯功能
+@media print {
+  .pinyin-editor {
+    cursor: default;
+    border: none !important;
+    background-color: transparent !important;
+
+    &:hover {
+      background-color: transparent !important;
+    }
+
+    &::after {
+      display: none !important;
+    }
+  }
+
+  .pinyin-toolbar {
+    display: none !important;
+  }
+}

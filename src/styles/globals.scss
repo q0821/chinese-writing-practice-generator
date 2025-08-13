@@ -1,0 +1,484 @@
+@use 'variables' as *;
+
+/**
+ * 全域樣式
+ */
+
+// 重置樣式
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  line-height: $line-height-base;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, 'Noto Sans',
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  font-size: $font-size-base;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-base;
+  color: var(--text-primary);
+  background-color: var(--bg-secondary);
+}
+
+// 標題
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 $spacing-md 0;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-sm;
+}
+
+h1 {
+  font-size: $font-size-xxl * 1.5;
+}
+h2 {
+  font-size: $font-size-xxl;
+}
+h3 {
+  font-size: $font-size-xl;
+}
+h4 {
+  font-size: $font-size-lg;
+}
+h5 {
+  font-size: $font-size-base;
+}
+h6 {
+  font-size: $font-size-sm;
+}
+
+// 段落
+p {
+  margin: 0 0 $spacing-md 0;
+}
+
+// 連結
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+  }
+}
+
+// 按鈕
+button {
+  font-family: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+// 表單元素
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+// 主應用容器
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+// 頁首
+.header {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  padding: $spacing-xl $spacing-lg;
+  text-align: center;
+  box-shadow: $shadow-sm;
+
+  h1 {
+    margin-bottom: $spacing-sm;
+    color: var(--primary-color);
+  }
+
+  .subtitle {
+    color: var(--text-secondary);
+    font-size: $font-size-base;
+    margin: 0;
+  }
+}
+
+// 主內容區
+.main {
+  flex: 1;
+  max-width: $a4-width;
+  margin: 0 auto;
+  padding: $spacing-xl $spacing-lg;
+  width: 100%;
+}
+
+// 輸入設定區域
+.input-section {
+  @include card;
+  padding: $spacing-xl;
+  margin-bottom: $spacing-xl;
+
+  .input-group {
+    margin-bottom: $spacing-lg;
+
+    label {
+      display: block;
+      margin-bottom: $spacing-sm;
+      font-weight: $font-weight-medium;
+      color: var(--text-primary);
+    }
+
+    textarea {
+      @include form-control;
+      min-height: 80px;
+      resize: vertical;
+    }
+  }
+
+  .settings-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-lg;
+    margin-bottom: $spacing-lg;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: $spacing-md;
+    }
+  }
+
+  .setting-group {
+    display: flex;
+    flex-direction: column;
+
+    label {
+      margin-bottom: $spacing-xs;
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+    }
+
+    input,
+    select {
+      @include form-control;
+    }
+
+    input[type='range'] {
+      padding: 0;
+      height: 20px;
+    }
+  }
+
+  .action-buttons {
+    display: flex;
+    gap: $spacing-md;
+    margin-top: $spacing-lg;
+
+    .generate-btn,
+    .print-btn {
+      flex: 1;
+      margin-top: 0;
+    }
+
+    .print-btn.hidden {
+      display: none;
+    }
+  }
+
+  .checkbox-group {
+    display: flex;
+    gap: $spacing-lg;
+    align-items: center;
+
+    @include mobile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $spacing-md;
+    }
+  }
+
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: $font-size-sm;
+
+    input[type='checkbox'] {
+      margin-right: $spacing-sm;
+      width: 16px;
+      height: 16px;
+    }
+  }
+}
+
+// 產生按鈕
+.generate-btn {
+  @include button-primary;
+  width: 100%;
+  padding: $spacing-lg $spacing-xl;
+  font-size: $font-size-lg;
+  margin-top: $spacing-lg;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: $shadow-md;
+  }
+}
+
+// 練習表區域
+.practice-sheet {
+  @include card;
+  min-height: $a4-height;
+  margin-bottom: $spacing-xl;
+
+  &.hidden {
+    display: none;
+  }
+}
+
+// 列印控制
+.print-controls {
+  @include card;
+  padding: $spacing-lg;
+  text-align: center;
+
+  &.hidden {
+    display: none;
+  }
+
+  .layout-toggle-btn {
+    @include button-secondary;
+    margin-bottom: $spacing-sm;
+    margin-right: $spacing-md;
+  }
+
+  .print-btn {
+    @include button-primary;
+    margin-bottom: $spacing-md;
+  }
+
+  .print-info {
+    display: flex;
+    justify-content: center;
+    margin-top: $spacing-md;
+
+    p {
+      color: var(--text-secondary);
+      font-size: $font-size-sm;
+      margin: 0;
+      padding: $spacing-sm $spacing-md;
+      background-color: var(--background-secondary);
+      border-radius: $border-radius;
+      border: 1px solid var(--border-light);
+    }
+  }
+}
+
+// 載入狀態
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xl;
+
+  &::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border-light);
+    border-top: 2px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: $spacing-sm;
+  }
+}
+
+// 錯誤訊息
+.error-message {
+  color: var(--danger-color);
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $border-radius;
+  font-size: $font-size-sm;
+  margin-top: $spacing-sm;
+}
+
+// 成功訊息
+.success-message {
+  color: var(--success-color);
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $border-radius;
+  font-size: $font-size-sm;
+  margin-top: $spacing-sm;
+}
+
+// 工具提示
+.tooltip {
+  position: relative;
+  cursor: help;
+
+  &::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-xs;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: $transition-base;
+    z-index: $z-tooltip;
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+// 響應式調整
+@include mobile {
+  .main {
+    padding: $spacing-lg $spacing-md;
+  }
+
+  .header {
+    padding: $spacing-lg $spacing-md;
+
+    h1 {
+      font-size: $font-size-xl;
+    }
+  }
+
+  .input-section {
+    padding: $spacing-lg;
+  }
+}
+
+// 確保列印專用容器在螢幕上絕對隱藏
+@media screen {
+  .print-only-container {
+    display: none !important;
+  }
+}
+
+// 列印樣式
+@media print {
+  // 重置所有邊距和內距
+  * {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  html,
+  body {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  // 隱藏所有界面元素
+  .header,
+  .input-section,
+  .print-controls,
+  .practice-sheet {
+    display: none !important;
+  }
+
+  // 只顯示列印專用內容，確保立即顯示
+  .print-only-container {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    height: auto !important;
+    page-break-before: avoid !important;
+  }
+
+  // 調整主內容區域
+  .main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 210mm !important;
+    height: auto !important;
+  }
+
+  #app {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    height: auto !important;
+  }
+  // 字符區域列印優化
+  .character-section {
+    page-break-inside: avoid;
+    margin-bottom: 30px;
+  }
+
+  // 確保筆順控制按鈕在列印時隱藏
+  .stroke-controls {
+    display: none !important;
+  }
+
+  // 筆順容器在列印時的樣式
+  .stroke-order-container {
+    border: 1px solid #ccc;
+    background: #fafafa;
+
+    .no-stroke-data {
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+      padding: 10px;
+    }
+  }
+}
+
+// 可訪問性增強
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+// 高對比模式支援
+@media (prefers-contrast: high) {
+  :root {
+    --border-color: #000000;
+    --text-secondary: #000000;
+    --bg-light: #ffffff;
+  }
+}

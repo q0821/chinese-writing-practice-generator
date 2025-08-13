@@ -1,0 +1,46 @@
+{
+  "name": "chinese-writing-practice-generator",
+  "version": "1.0.0",
+  "description": "小學生寫字練習產生器 - 產生中文字練習表的網頁應用",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "coverage": "vitest --coverage",
+    "lint": "eslint src --ext .ts,.js",
+    "lint:fix": "eslint src --ext .ts,.js --fix",
+    "format": "prettier --write src/",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [
+    "chinese",
+    "writing",
+    "practice",
+    "education",
+    "hanzi",
+    "stroke-order",
+    "zhuyin"
+  ],
+  "author": "Claude Assistant",
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0",
+    "sass": "^1.69.0",
+    "vitest": "^1.0.0",
+    "@vitest/ui": "^1.0.0",
+    "@vitest/coverage-v8": "^1.0.0",
+    "eslint": "^8.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "prettier": "^3.0.0",
+    "jsdom": "^23.0.0"
+  },
+  "dependencies": {
+    "hanzi-writer": "^3.5.0"
+  }
+}

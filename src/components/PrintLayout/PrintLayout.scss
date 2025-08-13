@@ -1,0 +1,414 @@
+/**
+ * 傳統台灣習字本列印佈局樣式（垂直格式）
+ */
+
+.traditional-page {
+  width: 100%;
+  max-width: 210mm; // A4 寬度
+  margin: 0;
+  padding: 10mm 15mm;
+  background: white;
+  color: black;
+  box-sizing: border-box;
+  page-break-after: always;
+
+  &:first-child {
+    margin-top: 0;
+  }
+
+  &:last-child {
+    page-break-after: avoid;
+  }
+}
+
+.page-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8mm;
+  color: black;
+}
+
+.character-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  width: 100%;
+  margin-bottom: 8mm;
+  gap: 6px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.character-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  max-width: 28mm;
+  min-width: 26mm;
+
+  &.empty-column {
+    .header-char,
+    .practice-grids {
+      opacity: 0.3;
+    }
+  }
+}
+
+.header-char {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 8px;
+  width: 100%;
+
+  .char-cell {
+    position: relative;
+    width: 28mm;
+    height: 28mm;
+    border: 2px solid #333;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1mm;
+    background: white;
+  }
+
+  .cell-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    pointer-events: none;
+
+    .grid-dot {
+      border-right: 1px dotted #ccc;
+      border-bottom: 1px dotted #ccc;
+
+      &:nth-child(3n) {
+        border-right: none;
+      }
+
+      &:nth-child(n + 7) {
+        border-bottom: none;
+      }
+    }
+  }
+
+  .example-character {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    font-size: 26pt;
+    font-weight: bold;
+    color: black;
+    font-family: 'KaiTi', 'BiauKai', 'STKaiti', 'DFKai-SB', serif;
+    line-height: 1;
+    text-align: center;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    padding: 1px;
+  }
+
+  .pinyin-label {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 4px;
+    min-height: 16px;
+    text-align: center;
+    font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  }
+
+  .stroke-demo {
+    font-size: 10px;
+    color: #888;
+    text-align: center;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 3px;
+    transition: background-color 0.2s;
+
+    &.hanzi-stroke-demo {
+      color: #0066cc;
+
+      &:hover {
+        background-color: #f0f6ff;
+      }
+    }
+
+    &.stroke-unavailable {
+      color: #999;
+      cursor: default;
+    }
+  }
+}
+
+.practice-grids {
+  display: flex;
+  flex-direction: column;
+  gap: 1mm;
+  width: 100%;
+  align-items: center;
+}
+
+.practice-cell {
+  position: relative;
+  width: 26mm;
+  height: 26mm;
+  border: 1px solid #666;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+
+  .cell-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    pointer-events: none;
+
+    .grid-dot {
+      border-right: 1px dotted #ddd;
+      border-bottom: 1px dotted #ddd;
+
+      &:nth-child(3n) {
+        border-right: none;
+      }
+
+      &:nth-child(n + 7) {
+        border-bottom: none;
+      }
+    }
+  }
+
+  .trace-character {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    font-size: 24pt;
+    color: #ccc;
+    font-family: 'KaiTi', 'BiauKai', 'STKaiti', 'DFKai-SB', serif;
+    line-height: 1;
+    text-align: center;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    padding: 1px;
+  }
+}
+
+/* 列印樣式 */
+@media print {
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .traditional-page {
+    width: 210mm;
+    height: 297mm;
+    max-width: none;
+    margin: 0 !important;
+    padding: 8mm 12mm;
+    box-shadow: none;
+    page-break-after: always;
+    page-break-inside: avoid;
+
+    &:first-child {
+      margin-top: 0 !important;
+    }
+
+    &:last-child {
+      page-break-after: avoid;
+    }
+  }
+
+  .page-title {
+    font-size: 14pt;
+    margin-bottom: 6mm;
+  }
+
+  .character-row {
+    margin-bottom: 6mm;
+    gap: 3mm;
+    page-break-inside: avoid;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .character-column {
+    flex: 1;
+    max-width: 30mm;
+    min-width: 28mm;
+  }
+
+  .header-char {
+    .char-cell {
+      width: 30mm;
+      height: 30mm;
+      border: 2pt solid #000;
+    }
+
+    .example-character {
+      font-size: 68pt;
+      color: #000;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      width: auto !important;
+      height: auto !important;
+      transform: none !important;
+      padding: 2px;
+    }
+
+    .pinyin-label {
+      font-size: 9pt;
+      color: #000;
+      margin-bottom: 0.5mm;
+    }
+  }
+
+  .practice-grids {
+    gap: 1mm;
+  }
+
+  .practice-cell {
+    width: 28mm;
+    height: 28mm;
+    border: 1.5pt solid #000;
+
+    .trace-character {
+      font-size: 64pt;
+      color: #888;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      width: auto !important;
+      height: auto !important;
+      transform: none !important;
+      padding: 2px;
+    }
+  }
+
+  /* 列印時隱藏筆順資訊 */
+  .stroke-demo {
+    display: none !important;
+  }
+}
+
+/* 響應式設計 */
+@media screen and (max-width: 768px) {
+  .traditional-page {
+    padding: 10mm 15mm;
+  }
+
+  .character-row {
+    flex-direction: column;
+    gap: 30px;
+    margin-bottom: 40px;
+  }
+
+  .character-column {
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+  }
+
+  .header-char {
+    .char-cell {
+      width: 50px;
+      height: 50px;
+    }
+
+    .example-character {
+      font-size: 32px;
+    }
+
+    .pinyin-label {
+      font-size: 14px;
+    }
+
+    .stroke-demo {
+      font-size: 12px;
+      padding: 4px 8px;
+    }
+  }
+
+  .practice-cell {
+    width: 45px;
+    height: 45px;
+
+    .trace-character {
+      font-size: 28px;
+    }
+  }
+}
+
+/* 確保白底黑字 */
+.traditional-page {
+  background: white !important;
+  color: black !important;
+}
+
+.header-char {
+  .char-cell {
+    background: white !important;
+    border-color: #333 !important;
+  }
+
+  .example-character {
+    color: black !important;
+  }
+
+  .pinyin-label {
+    color: #666 !important;
+  }
+
+  .stroke-demo {
+    color: #888 !important;
+
+    &.hanzi-stroke-demo {
+      color: #0066cc !important;
+    }
+  }
+}
+
+.practice-cell {
+  background: white !important;
+  border-color: #666 !important;
+
+  .cell-grid .grid-dot {
+    border-color: #ddd !important;
+  }
+
+  .trace-character {
+    color: #ccc !important;
+  }
+}
+
+.header-char .cell-grid .grid-dot {
+  border-color: #ccc !important;
+}
